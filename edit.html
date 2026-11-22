@@ -37,12 +37,16 @@
       <form id="edit-form">
         <label>日付: <input type="date" name="date" required></label><br><br>
         <label>出勤コマ:</label><br>
-        <label><input type="checkbox" name="periods" value="1">1限</label>
-        <label><input type="checkbox" name="periods" value="2">2限</label>
-        <label><input type="checkbox" name="periods" value="3">3限</label>
-        <label><input type="checkbox" name="periods" value="4">4限</label>
-        <label><input type="checkbox" name="periods" value="5">5限</label>
-        <label><input type="checkbox" name="periods" value="6">6限</label><br><br>
+        <div class="period-options">
+          <label class="period-option"><input type="checkbox" id="keyOpen" name="keyOpen">鍵開け</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="1">1限</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="2">2限</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="3">3限</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="4">4限</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="5">5限</label>
+          <label class="period-option"><input type="checkbox" name="periods" value="6">6限</label>
+          <label class="period-option"><input type="checkbox" id="keyClose" name="keyClose">鍵閉め</label>
+        </div><br><br>
         <label>事務作業時間（分）: <input type="number" name="office_minutes" min="0" step="1"></label><br><br>
         <label>特別給の額（円）: <input type="number" name="special_amount" min="0" step="1"></label><br><br>
         <label>備考: <input type="text" name="special_reason" placeholder="例：臨時会議"></label><br><br>

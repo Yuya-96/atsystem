@@ -84,6 +84,8 @@ form.addEventListener('submit', async event => {
     await addAttendance({
       date: formData.get('date'),
       periods: formData.getAll('periods'),
+      keyOpen: formData.get('keyOpen') === 'on',
+      keyClose: formData.get('keyClose') === 'on',
       officeMinutes: Number(formData.get('office_minutes') || 0),
       specialReason: formData.get('special_reason') || '',
       specialAmount: Number(formData.get('special_amount') || 0),

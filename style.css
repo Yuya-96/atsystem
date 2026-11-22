@@ -66,10 +66,6 @@ html.auth-pending .app-main,html.auth-pending .sidebar{visibility:hidden}
 .auth-card{width:min(90vw,390px);padding:36px;background:white;border-radius:18px;box-shadow:0 18px 60px #243c5b24;text-align:center}
 .auth-card button{padding:12px 25px;border:0;border-radius:9px;background:#2563eb;color:white;cursor:pointer}
 #login-error{color:#b91c1c;overflow-wrap:anywhere}
-.account-info{min-width:0;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--border)}
-.account-label{margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em}
-.account-name{color:var(--navy);font-size:12px;font-weight:700;overflow-wrap:anywhere}
-.account-email{margin-top:3px;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
 .logout-btn{display:block;margin:0 0 12px;padding:8px 12px;border:1px solid #b8c4d6;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
 #sync-status{padding:10px 14px;margin:0 0 16px;border-radius:8px;background:#e8f5ed;color:#185b39}
 
@@ -470,4 +466,26 @@ html.auth-pending .app-main,html.auth-pending .sidebar{visibility:hidden}
   .sidebar .brand {
     gap: 2px !important;
   }
+}
+
+
+/* 出勤コマ・鍵開け・鍵閉めの横並び */
+.period-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 6px 0 12px;
+}
+
+.form-card form .period-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.form-card form .period-option input[type="checkbox"] {
+  margin: 0;
 }

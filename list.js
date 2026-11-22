@@ -85,9 +85,22 @@ function showAttendance(month) {
       if (row.specialReason) remarks.push(`特別：${row.specialReason}`);
 
       const fare = transportationTotal(row);
+      const periods = (row.periods || []).map(String);
+      let periodDisplay;
+
+      if (row.keyOpen && row.keyClose) {
+        periodDisplay = ['留守番', ...periods].join(', ');
+      } else if (row.keyOpen) {
+        periodDisplay = ['鍵開け', ...periods].join(', ');
+      } else if (row.keyClose) {
+        periodDisplay = [...periods, '鍵閉め'].join(', ');
+      } else {
+        periodDisplay = periods.join(', ');
+      }
+
       const values = [
         row.date,
-        (row.periods || []).join(', '),
+        periodDisplay,
         Number(row.officeMinutes) || 0,
         fare ? yen(fare) : '—',
         remarks.join(' / ') || '—'

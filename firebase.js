@@ -395,30 +395,9 @@ export function setupCommon() {
     }).format(new Date());
   }
 
-  // ログイン中のGoogleアカウントを表示
+  // ログアウトボタン
   const foot = document.querySelector('.sidebar-foot');
 
-  if (foot && !foot.querySelector('.account-info')) {
-    const accountInfo = document.createElement('div');
-    accountInfo.className = 'account-info';
-
-    const accountLabel = document.createElement('div');
-    accountLabel.className = 'account-label';
-    accountLabel.textContent = 'ログイン中のアカウント';
-
-    const accountName = document.createElement('div');
-    accountName.className = 'account-name';
-    accountName.textContent = user?.displayName || 'Googleアカウント';
-
-    const accountEmail = document.createElement('div');
-    accountEmail.className = 'account-email';
-    accountEmail.textContent = user?.email || 'メールアドレスを取得できません';
-
-    accountInfo.append(accountLabel, accountName, accountEmail);
-    foot.prepend(accountInfo);
-  }
-
-  // ログアウトボタン
   if (foot && !foot.querySelector('.logout-btn')) {
     const button = document.createElement('button');
 
@@ -426,12 +405,7 @@ export function setupCommon() {
     button.textContent = 'ログアウト';
     button.onclick = logout;
 
-    const accountInfo = foot.querySelector('.account-info');
-    if (accountInfo) {
-      accountInfo.after(button);
-    } else {
-      foot.prepend(button);
-    }
+    foot.prepend(button);
   }
 
   // 給与単価設定リンクが存在しない場合のみ追加

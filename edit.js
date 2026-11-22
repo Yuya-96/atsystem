@@ -60,6 +60,8 @@ try {
     form.querySelectorAll('[name="periods"]').forEach(element => {
       element.checked = (record.periods || []).map(String).includes(element.value);
     });
+    form.elements.keyOpen.checked = Boolean(record.keyOpen);
+    form.elements.keyClose.checked = Boolean(record.keyClose);
 
     form.elements.office_minutes.value = record.officeMinutes ?? 0;
     form.elements.special_reason.value = record.specialReason || '';
@@ -131,6 +133,8 @@ try {
         await updateAttendance(record.id, {
           date: newDate,
           periods: formData.getAll('periods'),
+          keyOpen: formData.get('keyOpen') === 'on',
+          keyClose: formData.get('keyClose') === 'on',
           officeMinutes: Number(formData.get('office_minutes') || 0),
           specialReason: formData.get('special_reason') || '',
           specialAmount: Number(formData.get('special_amount') || 0),
