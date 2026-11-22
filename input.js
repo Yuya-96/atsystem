@@ -11,6 +11,8 @@ await requireUser();
 setupCommon();
 
 const form = document.getElementById('attendance-form');
+const keyOpen = document.getElementById('keyOpen');
+const keyClose = document.getElementById('keyClose');
 const isHelp = document.getElementById('isHelp');
 const helpArea = document.getElementById('helpSelectArea');
 const locationSelect = document.getElementById('helpLocation');
@@ -84,8 +86,8 @@ form.addEventListener('submit', async event => {
     await addAttendance({
       date: formData.get('date'),
       periods: formData.getAll('periods'),
-      keyOpen: formData.get('keyOpen') === 'on',
-      keyClose: formData.get('keyClose') === 'on',
+      keyOpen: keyOpen.checked,
+      keyClose: keyClose.checked,
       officeMinutes: Number(formData.get('office_minutes') || 0),
       specialReason: formData.get('special_reason') || '',
       specialAmount: Number(formData.get('special_amount') || 0),
